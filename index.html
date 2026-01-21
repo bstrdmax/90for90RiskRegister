@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuditReady - Compliance Manager</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>AuditReady</span>
+        </div>
+        
+        <div class="nav-links">
+            <button class="nav-btn active" onclick="switchTab('dashboard')">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </button>
+            <button class="nav-btn" onclick="switchTab('risks')">
+                <i class="fa-solid fa-triangle-exclamation"></i> Risks
+            </button>
+            <button class="nav-btn" onclick="switchTab('controls')">
+                <i class="fa-solid fa-sliders"></i> Controls
+            </button>
+            <button class="nav-btn" onclick="switchTab('documents')">
+                <i class="fa-solid fa-file-contract"></i> Documents
+            </button>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+                <span class="name">Admin User</span>
+                <span class="role">Compliance Officer</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        
+        <!-- Header -->
+        <header>
+            <h2 id="pageTitle">Overview</h2>
+            <div class="actions">
+                <button id="mainAddBtn" class="btn btn-primary" onclick="openModal()" style="display: none;">
+                    <i class="fa-solid fa-plus"></i> Add New
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon risk-color"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="totalRisks">0</span>
+                        <span class="stat-label">Identified Risks</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon control-color"><i class="fa-solid fa-sliders"></i></div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="totalControls">0</span>
+                        <span class="stat-label">Active Controls</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon doc-color"><i class="fa-solid fa-file-contract"></i></div>
+                    <div class="stat-data">
+                        <span class="stat-value" id="totalDocs">0</span>
+                        <span class="stat-label">Evidence Docs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</h3>
+                <ul id="activityLog" class="activity-list">
+                    <!-- JS will populate -->
+                    <li class="empty-msg">No recent activity recorded.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- RISKS VIEW -->
+        <section id="view-risks" class="view-section hidden">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Risk Description</th>
+                            <th>Impact</th>
+                            <th>Likelihood</th>
+                            <th>Risk Level</th>
+                            <th>Owner</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riskTableBody">
+                        <!-- JS Populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CONTROLS VIEW -->
+        <section id="view-controls" class="view-section hidden">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Control Name</th>
+                            <th>Type</th>
+                            <th>Mitigates Risk</th>
+                            <th>Frequency</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="controlTableBody">
+                        <!-- JS Populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DOCUMENTS VIEW -->
+        <section id="view-documents" class="view-section hidden">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Type</th>
+                            <th>Evidence For</th>
+                            <th>Upload Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentTableBody">
+                        <!-- JS Populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Unified Modal -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Item</h3>
+                <button onclick="closeModal()" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="auditForm">
+                <input type="hidden" id="entryType"> <!-- 'risk', 'control', or 'document' -->
+                <input type="hidden" id="entryId">
+
+                <div id="formFields" class="form-fields">
+                    <!-- Dynamic Fields Injected Here -->
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
